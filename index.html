@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>PaisaVault — Smart Expense Tracker</title>
+  <meta name="description" content="PaisaVault: track income, expenses and balance with a clean, private, offline-first dashboard." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span></span></div>
+        <div>
+          <h1>PaisaVault</h1>
+          <p id="greeting" class="tagline">Welcome back</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle dark and light mode" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+          </svg>
+        </button>
+        <button id="openAdd" class="btn gold desktop-only" type="button">＋ New Entry</button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero glass" aria-label="Summary">
+      <div class="hero-main">
+        <span class="eyebrow">Current Balance</span>
+        <div id="balance" class="hero-balance">Rs 0.00</div>
+        <div class="meter-wrap">
+          <div class="meter"><div id="meterFill" class="meter-fill"></div></div>
+          <span id="meterText" class="meter-text">Add income to see your spending rate</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="mini income">
+          <span class="mini-icon">↗</span>
+          <div>
+            <span class="eyebrow">Total Income</span>
+            <strong id="totalIncome">Rs 0.00</strong>
+          </div>
+        </div>
+        <div class="mini expense">
+          <span class="mini-icon">↘</span>
+          <div>
+            <span class="eyebrow">Total Expense</span>
+            <strong id="totalExpense">Rs 0.00</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights -->
+    <section class="insights" aria-label="Insights">
+      <div class="tile glass"><span class="eyebrow">Entries</span><strong id="statCount">0</strong></div>
+      <div class="tile glass"><span class="eyebrow">Biggest Expense</span><strong id="statBiggest">—</strong></div>
+      <div class="tile glass"><span class="eyebrow">Top Category</span><strong id="statTop">—</strong></div>
+    </section>
+
+    <main class="grid">
+
+      <!-- Transactions -->
+      <section class="glass panel">
+        <div class="panel-head">
+          <h2>Transactions</h2>
+          <span id="resultCount" class="pill">0 items</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <span aria-hidden="true">🔎</span>
+            <input type="search" id="search" placeholder="Search transactions…" autocomplete="off" />
+          </div>
+          <select id="filterCategory" aria-label="Filter by category"></select>
+          <div class="segmented" id="typeFilter" role="group" aria-label="Filter by type">
+            <button type="button" class="seg active" data-type="all">All</button>
+            <button type="button" class="seg" data-type="income">Income</button>
+            <button type="button" class="seg" data-type="expense">Expense</button>
+          </div>
+        </div>
+
+        <ul id="list" class="list"></ul>
+
+        <div id="empty" class="empty hidden">
+          <div class="empty-art">🗂️</div>
+          <h3>Nothing here yet</h3>
+          <p>Add your first entry or change the filters.</p>
+        </div>
+      </section>
+
+      <!-- Chart -->
+      <aside class="glass panel chart-panel">
+        <div class="panel-head">
+          <h2>Spending Breakdown</h2>
+        </div>
+        <div class="donut-wrap">
+          <div id="donut" class="donut">
+            <div class="donut-hole">
+              <span class="eyebrow">Spent</span>
+              <strong id="donutTotal">Rs 0</strong>
+            </div>
+          </div>
+        </div>
+        <ul id="legend" class="legend"></ul>
+        <p id="chartEmpty" class="muted center hidden">No expenses yet. Your chart will appear here.</p>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>Your data never leaves this device • saved with localStorage</p>
+    </footer>
+  </div>
+
+  <!-- Floating button (mobile) -->
+  <button id="fab" class="fab mobile-only" type="button" aria-label="Add new entry">＋</button>
+
+  <!-- Add / Edit dialog -->
+  <dialog id="entryDialog" class="dialog">
+    <form id="entryForm" novalidate>
+      <div class="dialog-head">
+        <h2 id="formTitle">New Entry</h2>
+        <button type="button" id="closeDialog" class="round-btn small" aria-label="Close">✕</button>
+      </div>
+
+      <div class="type-switch" role="radiogroup" aria-label="Entry type">
+        <label>
+          <input type="radio" name="type" value="expense" checked />
+          <span>↘ Expense</span>
+        </label>
+        <label>
+          <input type="radio" name="type" value="income" />
+          <span>↗ Income</span>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Title</span>
+        <input type="text" id="title" placeholder="e.g. Weekly groceries" maxlength="60" autocomplete="off" />
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Amount (Rs)</span>
+          <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" />
+        </label>
+        <label class="field">
+          <span>Date</span>
+          <input type="date" id="date" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Category</span>
+        <select id="category"></select>
+      </label>
+
+      <label class="field hidden" id="customField">
+        <span>Specify category <em>* required</em></span>
+        <input type="text" id="customCategory" placeholder="e.g. Gym, Gift, Pet care" maxlength="30" autocomplete="off" />
+      </label>
+
+      <p id="formError" class="error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="cancelBtn" class="btn ghost">Cancel</button>
+        <button type="submit" id="submitBtn" class="btn gold">Save Entry</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete confirm dialog -->
+  <dialog id="confirmDialog" class="dialog small">
+    <h2>Delete this entry?</h2>
+    <p id="confirmText" class="muted">This action can’t be undone.</p>
+    <div class="dialog-actions">
+      <button type="button" id="confirmNo" class="btn ghost">Keep it</button>
+      <button type="button" id="confirmYes" class="btn danger">Delete</button>
+    </div>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
