@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Analytics | PaisaVault</title>
+  <meta name="description" content="Charts and insights showing where your money goes.">
+  <meta name="theme-color" content="#0f1f4b">
+  <link rel="canonical" href="https://paisavault.vercel.app/analytics">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PaisaVault">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Link preview (WhatsApp, Facebook, LinkedIn, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaisaVault">
+  <meta property="og:url" content="https://paisavault.vercel.app/analytics">
+  <meta property="og:title" content="Analytics | PaisaVault">
+  <meta property="og:description" content="Charts and insights showing where your money goes.">
+  <meta property="og:image" content="https://paisavault.vercel.app/preview.jpg">
+  <meta property="og:image:secure_url" content="https://paisavault.vercel.app/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PaisaVault expense tracker">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Analytics | PaisaVault">
+  <meta name="twitter:description" content="Charts and insights showing where your money goes.">
+  <meta name="twitter:image" content="https://paisavault.vercel.app/preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("paisavault-theme")||"light"}catch(e){}</script>
+</head>
+<body data-page="analytics">
+<div id="site-header"></div>
+
+<main>
+
+<section class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / <span>Analytics</span></div>
+    <h1>Analytics</h1>
+    <p>See where your money goes and how your income and spending trend over time.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="wrap">
+    <div class="toolbar-row">
+      <h2 style="font-size:1.5rem">Overview</h2>
+      <select id="period" aria-label="Time period">
+        <option value="all">All time</option>
+        <option value="month">This month</option>
+        <option value="30d">Last 30 days</option>
+        <option value="year">This year</option>
+      </select>
+    </div>
+
+    <div class="stat-grid">
+      <div class="card stat income"><span class="label">Income</span><strong id="aIncome">0.00</strong></div>
+      <div class="card stat expense"><span class="label">Expense</span><strong id="aExpense">0.00</strong></div>
+      <div class="card stat"><span class="label">Balance</span><strong id="aBalance">0.00</strong></div>
+      <div class="card stat"><span class="label">Savings rate</span><strong id="aSavings">-</strong></div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="card">
+        <h3>Expenses by category</h3>
+        <div class="donut-wrap">
+          <div class="donut" id="donut"><div class="donut-hole"><small>Spent</small><strong id="donutTotal">0</strong></div></div>
+        </div>
+        <ul class="legend" id="legend"></ul>
+        <p class="muted center hidden" id="chartEmpty">No expenses in this period yet.</p>
+      </div>
+      <div class="card">
+        <h3>Last 6 months</h3>
+        <div class="bars" id="bars"></div>
+        <div class="key"><span><i style="background:var(--income)"></i> Income</span><span><i style="background:var(--amber)"></i> Expense</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Top 5 expenses</h3>
+      <ul class="mini-list" id="topList"></ul>
+      <p class="muted hidden" id="topEmpty">No expenses in this period yet.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="common.js"></script>
+<script src="analytics.js"></script>
+</body>
+</html>

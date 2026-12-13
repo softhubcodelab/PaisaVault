@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Transactions | PaisaVault</title>
+  <meta name="description" content="Search, filter and manage all your income and expense entries.">
+  <meta name="theme-color" content="#0f1f4b">
+  <link rel="canonical" href="https://paisavault.vercel.app/transactions">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PaisaVault">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Link preview (WhatsApp, Facebook, LinkedIn, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaisaVault">
+  <meta property="og:url" content="https://paisavault.vercel.app/transactions">
+  <meta property="og:title" content="Transactions | PaisaVault">
+  <meta property="og:description" content="Search, filter and manage all your income and expense entries.">
+  <meta property="og:image" content="https://paisavault.vercel.app/preview.jpg">
+  <meta property="og:image:secure_url" content="https://paisavault.vercel.app/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PaisaVault expense tracker">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Transactions | PaisaVault">
+  <meta name="twitter:description" content="Search, filter and manage all your income and expense entries.">
+  <meta name="twitter:image" content="https://paisavault.vercel.app/preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("paisavault-theme")||"light"}catch(e){}</script>
+</head>
+<body data-page="transactions">
+<div id="site-header"></div>
+
+<main>
+
+<section class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / <span>Transactions</span></div>
+    <h1>Transactions</h1>
+    <p>Search, filter and manage every income and expense in one place.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:34px">
+  <div class="wrap">
+    
+<div class="stat-grid three">
+  <div class="card stat income"><span class="label">Total Income</span><strong id="sumIncome">0.00</strong></div>
+  <div class="card stat expense"><span class="label">Total Expense</span><strong id="sumExpense">0.00</strong></div>
+  <div class="card stat"><span class="label">Current Balance</span><strong id="sumBalance">0.00</strong></div>
+</div>
+
+    <div class="card filters">
+      <div class="search"><span data-icon="search"></span><input type="search" id="fSearch" placeholder="Search transactions" autocomplete="off" aria-label="Search transactions"></div>
+      <select id="fCategory" aria-label="Filter by category"></select>
+      <select id="fSort" aria-label="Sort entries">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="high">Highest amount</option>
+        <option value="low">Lowest amount</option>
+      </select>
+      <div class="segmented" id="fType" role="group" aria-label="Filter by type">
+        <button type="button" class="seg active" data-type="all">All</button>
+        <button type="button" class="seg" data-type="income">Income</button>
+        <button type="button" class="seg" data-type="expense">Expense</button>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="fRefresh"><span data-icon="refresh"></span> Refresh</button>
+    </div>
+
+    <div class="list-head"><span id="resultCount"></span><span id="resultSum"></span></div>
+    <ul class="entries" id="list"></ul>
+
+    <div class="empty card hidden" id="empty">
+      <h3>Nothing found</h3>
+      <p>No entries match your search or filters.</p>
+      <a class="btn btn-primary" href="add.html">Add Entry</a>
+    </div>
+    <div class="load-more hidden" id="loadMoreWrap"><button type="button" class="btn btn-outline" id="loadMore">Load more</button></div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="common.js"></script>
+<script src="transactions.js"></script>
+</body>
+</html>

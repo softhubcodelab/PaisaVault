@@ -1,200 +1,160 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1020" />
-  <title>PaisaVault — Smart Expense Tracker</title>
-  <meta name="description" content="PaisaVault: track income, expenses and balance with a clean, private, offline-first dashboard." />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PaisaVault: Smart Expense Tracker</title>
+  <meta name="description" content="Track income, expenses and balance with a clean, private expense tracker that works offline and installs as an app.">
+  <meta name="theme-color" content="#0f1f4b">
+  <link rel="canonical" href="https://paisavault.vercel.app/">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PaisaVault">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Link preview (WhatsApp, Facebook, LinkedIn, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaisaVault">
+  <meta property="og:url" content="https://paisavault.vercel.app/">
+  <meta property="og:title" content="PaisaVault: Smart Expense Tracker">
+  <meta property="og:description" content="Track income, expenses and balance with a clean, private expense tracker that works offline and installs as an app.">
+  <meta property="og:image" content="https://paisavault.vercel.app/preview.jpg">
+  <meta property="og:image:secure_url" content="https://paisavault.vercel.app/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PaisaVault expense tracker">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PaisaVault: Smart Expense Tracker">
+  <meta name="twitter:description" content="Track income, expenses and balance with a clean, private expense tracker that works offline and installs as an app.">
+  <meta name="twitter:image" content="https://paisavault.vercel.app/preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("paisavault-theme")||"light"}catch(e){}</script>
 </head>
-<body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
+<body data-page="home">
+<div id="site-header"></div>
 
-  <div class="app">
-
-    <!-- Header -->
-    <header class="header">
-      <div class="brand">
-        <div class="logo" aria-hidden="true"><span></span></div>
-        <div>
-          <h1>PaisaVault</h1>
-          <p id="greeting" class="tagline">Welcome back</p>
-        </div>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="badge"><i></i>Free, private expense tracker</span>
+      <h1>Every rupee counted, <em>in one vault.</em></h1>
+      <p class="lead">Track income and expenses, filter by category, see exactly where your money goes and keep it all private on your own device. Works offline and installs like a real app.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="add.html"><span data-icon="plus"></span> Add Entry</a>
+        <a class="btn btn-outline" href="transactions.html">View Transactions</a>
       </div>
-      <div class="header-actions">
-        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle dark and light mode" title="Toggle theme">
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="4.2" />
-            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
-          </svg>
-        </button>
-        <button id="openAdd" class="btn gold desktop-only" type="button">＋ New Entry</button>
-      </div>
-    </header>
-
-    <!-- Hero -->
-    <section class="hero glass" aria-label="Summary">
-      <div class="hero-main">
-        <span class="eyebrow">Current Balance</span>
-        <div id="balance" class="hero-balance">Rs 0.00</div>
-        <div class="meter-wrap">
-          <div class="meter"><div id="meterFill" class="meter-fill"></div></div>
-          <span id="meterText" class="meter-text">Add income to see your spending rate</span>
-        </div>
-      </div>
-      <div class="hero-side">
-        <div class="mini income">
-          <span class="mini-icon">↗</span>
-          <div>
-            <span class="eyebrow">Total Income</span>
-            <strong id="totalIncome">Rs 0.00</strong>
-          </div>
-        </div>
-        <div class="mini expense">
-          <span class="mini-icon">↘</span>
-          <div>
-            <span class="eyebrow">Total Expense</span>
-            <strong id="totalExpense">Rs 0.00</strong>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Insights -->
-    <section class="insights" aria-label="Insights">
-      <div class="tile glass"><span class="eyebrow">Entries</span><strong id="statCount">0</strong></div>
-      <div class="tile glass"><span class="eyebrow">Biggest Expense</span><strong id="statBiggest">—</strong></div>
-      <div class="tile glass"><span class="eyebrow">Top Category</span><strong id="statTop">—</strong></div>
-    </section>
-
-    <main class="grid">
-
-      <!-- Transactions -->
-      <section class="glass panel">
-        <div class="panel-head">
-          <h2>Transactions</h2>
-          <span id="resultCount" class="pill">0 items</span>
-        </div>
-
-        <div class="toolbar">
-          <div class="search-box">
-            <span aria-hidden="true">🔎</span>
-            <input type="search" id="search" placeholder="Search transactions…" autocomplete="off" />
-          </div>
-          <select id="filterCategory" aria-label="Filter by category"></select>
-          <div class="segmented" id="typeFilter" role="group" aria-label="Filter by type">
-            <button type="button" class="seg active" data-type="all">All</button>
-            <button type="button" class="seg" data-type="income">Income</button>
-            <button type="button" class="seg" data-type="expense">Expense</button>
-          </div>
-        </div>
-
-        <ul id="list" class="list"></ul>
-
-        <div id="empty" class="empty hidden">
-          <div class="empty-art">🗂️</div>
-          <h3>Nothing here yet</h3>
-          <p>Add your first entry or change the filters.</p>
-        </div>
-      </section>
-
-      <!-- Chart -->
-      <aside class="glass panel chart-panel">
-        <div class="panel-head">
-          <h2>Spending Breakdown</h2>
-        </div>
-        <div class="donut-wrap">
-          <div id="donut" class="donut">
-            <div class="donut-hole">
-              <span class="eyebrow">Spent</span>
-              <strong id="donutTotal">Rs 0</strong>
-            </div>
-          </div>
-        </div>
-        <ul id="legend" class="legend"></ul>
-        <p id="chartEmpty" class="muted center hidden">No expenses yet. Your chart will appear here.</p>
-      </aside>
-    </main>
-
-    <footer class="footer">
-      <p>Your data never leaves this device • saved with localStorage</p>
-    </footer>
-  </div>
-
-  <!-- Floating button (mobile) -->
-  <button id="fab" class="fab mobile-only" type="button" aria-label="Add new entry">＋</button>
-
-  <!-- Add / Edit dialog -->
-  <dialog id="entryDialog" class="dialog">
-    <form id="entryForm" novalidate>
-      <div class="dialog-head">
-        <h2 id="formTitle">New Entry</h2>
-        <button type="button" id="closeDialog" class="round-btn small" aria-label="Close">✕</button>
-      </div>
-
-      <div class="type-switch" role="radiogroup" aria-label="Entry type">
-        <label>
-          <input type="radio" name="type" value="expense" checked />
-          <span>↘ Expense</span>
-        </label>
-        <label>
-          <input type="radio" name="type" value="income" />
-          <span>↗ Income</span>
-        </label>
-      </div>
-
-      <label class="field">
-        <span>Title</span>
-        <input type="text" id="title" placeholder="e.g. Weekly groceries" maxlength="60" autocomplete="off" />
-      </label>
-
-      <div class="row">
-        <label class="field">
-          <span>Amount (Rs)</span>
-          <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" />
-        </label>
-        <label class="field">
-          <span>Date</span>
-          <input type="date" id="date" />
-        </label>
-      </div>
-
-      <label class="field">
-        <span>Category</span>
-        <select id="category"></select>
-      </label>
-
-      <label class="field hidden" id="customField">
-        <span>Specify category <em>* required</em></span>
-        <input type="text" id="customCategory" placeholder="e.g. Gym, Gift, Pet care" maxlength="30" autocomplete="off" />
-      </label>
-
-      <p id="formError" class="error" role="alert"></p>
-
-      <div class="dialog-actions">
-        <button type="button" id="cancelBtn" class="btn ghost">Cancel</button>
-        <button type="submit" id="submitBtn" class="btn gold">Save Entry</button>
-      </div>
-    </form>
-  </dialog>
-
-  <!-- Delete confirm dialog -->
-  <dialog id="confirmDialog" class="dialog small">
-    <h2>Delete this entry?</h2>
-    <p id="confirmText" class="muted">This action can’t be undone.</p>
-    <div class="dialog-actions">
-      <button type="button" id="confirmNo" class="btn ghost">Keep it</button>
-      <button type="button" id="confirmYes" class="btn danger">Delete</button>
+      <ul class="trust">
+        <li><span data-icon="shield"></span> 100% private</li>
+        <li><span data-icon="wifi"></span> Works offline</li>
+        <li><span data-icon="phone"></span> Installable app</li>
+      </ul>
     </div>
-  </dialog>
+    <div class="hero-visual">
+      <div class="bal-card">
+        <span class="bc-label">Current Balance</span>
+        <strong class="bc-amount" id="heroBalance">0.00</strong>
+        <div class="meter"><div id="meterFill"></div></div>
+        <span class="bc-note" id="meterText"></span>
+      </div>
+      <div class="float-card fc-income">
+        <span class="fc-ico"><span data-icon="up"></span></span>
+        <div><small>Total Income</small><strong id="heroIncome">0.00</strong></div>
+      </div>
+      <div class="float-card fc-expense">
+        <span class="fc-ico"><span data-icon="down"></span></span>
+        <div><small>Total Expense</small><strong id="heroExpense">0.00</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <div id="toasts" class="toasts" aria-live="polite"></div>
+<section class="section">
+  <div class="wrap">
+    <div class="row-head"><h2>Your money at a glance</h2></div>
+    
+<div class="stat-grid three">
+  <div class="card stat income"><span class="label">Total Income</span><strong id="sumIncome">0.00</strong></div>
+  <div class="card stat expense"><span class="label">Total Expense</span><strong id="sumExpense">0.00</strong></div>
+  <div class="card stat"><span class="label">Current Balance</span><strong id="sumBalance">0.00</strong></div>
+</div>
+    <div class="stat-grid" style="margin-top:16px">
+      <div class="card stat"><span class="label">Entries</span><strong id="statCount">0</strong></div>
+      <div class="card stat"><span class="label">Biggest expense</span><strong id="statBiggest">-</strong></div>
+      <div class="card stat"><span class="label">Top spending category</span><strong id="statTop">-</strong></div>
+      <div class="card stat"><span class="label">Savings rate</span><strong id="statSavings">-</strong></div>
+    </div>
+  </div>
+</section>
 
-  <script src="script.js"></script>
+<section class="section soft">
+  <div class="wrap">
+    <div class="row-head">
+      <h2>Recent transactions</h2>
+      <a class="link-arrow" href="transactions.html">View all &rarr;</a>
+    </div>
+    <ul class="entries" id="recent"></ul>
+    <div class="empty card hidden" id="recentEmpty">
+      <h3>No entries yet</h3>
+      <p>Add your first income or expense to get started.</p>
+      <a class="btn btn-primary" href="add.html">Add Entry</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Everything you need, nothing you don't</h2>
+      <p>A simple tracker that feels like a proper app.</p>
+    </div>
+    <div class="features">
+      <div class="card feature"><div class="f-ico"><span data-icon="plus"></span></div><h3>Quick add</h3><p>Log income or an expense in seconds with title, amount, category and date.</p></div>
+      <div class="card feature"><div class="f-ico"><span data-icon="filter"></span></div><h3>Smart filters</h3><p>Search and filter by category, type or amount, and sort however you like.</p></div>
+      <div class="card feature"><div class="f-ico"><span data-icon="chart"></span></div><h3>Visual analytics</h3><p>A donut chart and monthly bars show where your money really goes.</p></div>
+      <div class="card feature"><div class="f-ico"><span data-icon="file"></span></div><h3>PDF reports</h3><p>Download a neat PDF report of all your entries with totals and categories.</p></div>
+      <div class="card feature"><div class="f-ico"><span data-icon="wifi"></span></div><h3>Works offline</h3><p>Everything is stored on your device, so no internet is needed.</p></div>
+      <div class="card feature"><div class="f-ico"><span data-icon="phone"></span></div><h3>Install as an app</h3><p>Install it on your phone or computer and open it like any other app.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section soft">
+  <div class="wrap">
+    <div class="section-head"><h2>How it works</h2><p>Three simple steps.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Add your entries</h3><p>Record every income and expense with a category and date.</p></div>
+      <div class="step"><h3>Watch your balance</h3><p>Totals and your balance update instantly as you add entries.</p></div>
+      <div class="step"><h3>Understand spending</h3><p>Open Analytics to see your categories and monthly trend.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 id="ctaTitle">Ready to take control of your money?</h2>
+      <p id="ctaText">It takes less than a minute to add your first entry.</p>
+      <div class="cta-actions">
+        <a class="btn btn-amber" id="ctaAdd" href="add.html">Add your first entry</a>
+        <a class="btn btn-white-outline hidden" id="ctaMore" href="analytics.html">See analytics</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="site-footer"></div>
+<script src="common.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

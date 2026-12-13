@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Settings | PaisaVault</title>
+  <meta name="description" content="Choose your theme and currency, install the app and manage your data.">
+  <meta name="theme-color" content="#0f1f4b">
+  <link rel="canonical" href="https://paisavault.vercel.app/settings">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PaisaVault">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Link preview (WhatsApp, Facebook, LinkedIn, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PaisaVault">
+  <meta property="og:url" content="https://paisavault.vercel.app/settings">
+  <meta property="og:title" content="Settings | PaisaVault">
+  <meta property="og:description" content="Choose your theme and currency, install the app and manage your data.">
+  <meta property="og:image" content="https://paisavault.vercel.app/preview.jpg">
+  <meta property="og:image:secure_url" content="https://paisavault.vercel.app/preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PaisaVault expense tracker">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Settings | PaisaVault">
+  <meta name="twitter:description" content="Choose your theme and currency, install the app and manage your data.">
+  <meta name="twitter:image" content="https://paisavault.vercel.app/preview.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("paisavault-theme")||"light"}catch(e){}</script>
+</head>
+<body data-page="settings">
+<div id="site-header"></div>
+
+<main>
+
+<section class="page-banner">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Home</a> / <span>Settings</span></div>
+    <h1>Settings</h1>
+    <p>Choose your theme and currency, install the app and manage your data.</p>
+  </div>
+</section>
+<div class="wrap">
+  <div class="settings-grid">
+    <div class="card">
+      <h3>Preferences</h3>
+      <div class="setting-row">
+        <div><b>Theme</b><small>Dark or light look</small></div>
+        <div class="segmented" id="themeSeg">
+          <button type="button" class="seg" data-theme="light">Light</button>
+          <button type="button" class="seg" data-theme="dark">Dark</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><b>Currency</b><small>Symbol shown next to amounts</small></div>
+        <select id="currency" aria-label="Currency"></select>
+      </div>
+    </div>
+
+    <div class="card" id="install">
+      <h3>Install the app</h3>
+      <p class="muted" style="margin-bottom:12px">Install PaisaVault as an app on your phone or computer. It opens in its own window and works without internet.</p>
+      <p><span class="status-pill" id="installStatus">Checking...</span></p>
+      <div class="btn-stack" style="margin-top:14px">
+        <button type="button" class="btn btn-primary hidden" data-install><span data-icon="download"></span> Install App</button>
+      </div>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1">
+      <h3>Your data</h3>
+      <p class="muted" id="dataCount" style="margin-bottom:10px"></p>
+      <div class="setting-row">
+        <div><b>Download report</b><small>A neat PDF with totals, categories and all transactions</small></div>
+        <button type="button" class="btn btn-primary btn-sm" id="exportPdf"><span data-icon="file"></span> PDF report</button>
+      </div>
+      <div class="setting-row">
+        <div><b>Backup</b><small>Save a backup file and restore it later</small></div>
+        <div class="btn-stack">
+          <button type="button" class="btn btn-outline btn-sm" id="exportJson"><span data-icon="download"></span> Backup</button>
+          <button type="button" class="btn btn-outline btn-sm" id="importBtn"><span data-icon="upload"></span> Import</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><b>Sample data</b><small>Fill the app with demo entries</small></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="sampleBtn">Load samples</button>
+      </div>
+      <div class="setting-row">
+        <div><b>Delete all data</b><small>Removes everything from this device</small></div>
+        <button type="button" class="btn btn-danger btn-sm" id="clearBtn"><span data-icon="trash"></span> Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="common.js"></script>
+<script src="pdf.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>
