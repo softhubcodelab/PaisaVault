@@ -134,8 +134,8 @@ button, input, select { font-family: inherit; }
 /* ---------------- Buttons ---------------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 14px; border: 1.5px solid transparent; font-size: 0.98rem; font-weight: 600; cursor: pointer; transition: transform 0.15s, box-shadow 0.2s, background 0.2s, color 0.2s; }
 .btn:active { transform: scale(0.97); }
-.btn-primary { background: var(--brand); color: #fff; box-shadow: 0 8px 18px rgba(39, 84, 230, 0.25); }
-.btn-primary:hover { background: #1f46c4; box-shadow: 0 12px 24px rgba(39, 84, 230, 0.35); transform: translateY(-1px); }
+.btn-primary { background: var(--grad); background-origin: border-box; border-color: transparent; color: #fff; box-shadow: 0 10px 22px rgba(39, 84, 230, 0.28); }
+.btn-primary:hover { box-shadow: 0 14px 28px rgba(39, 84, 230, 0.4); transform: translateY(-1px); }
 .btn-outline { border-color: var(--accent); color: var(--accent); background: var(--surface); }
 .btn-outline:hover { background: var(--accent); color: var(--surface); }
 .btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
@@ -393,8 +393,7 @@ details p { color: var(--muted); margin-top: 8px; }
 
 .float-pill { position: fixed; bottom: 22px; z-index: 30; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 16px; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; color: #fff; box-shadow: 0 12px 30px rgba(15, 31, 75, 0.35); transition: transform 0.2s; }
 .float-pill:hover { transform: translateY(-2px); }
-.float-add { right: 20px; background: var(--brand); }
-.float-add:hover { background: #1f46c4; }
+.float-add { right: 20px; background: var(--grad); background-origin: border-box; }
 
 /* ---------------- Footer ---------------- */
 .site-footer { background: var(--navy); color: #cfd8f5; }

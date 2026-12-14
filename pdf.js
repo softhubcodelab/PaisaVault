@@ -143,7 +143,8 @@ const PVPdf = (() => {
       doc.line(M, y, M + CW, y, AMBER, 1.5);
       y += 20;
       const sum = cats.reduce((s, c) => s + c.total, 0);
-      cats.slice(0, 8).forEach((c) => {
+      cats.forEach((c) => {
+        if (y > PAGE_H - 70) { doc.newPage(); y = 60; }
         const share = c.total / sum;
         doc.text(M, y, c.name, { size: 10, color: INK, maxW: 130 });
         doc.rect(M + 140, y - 8, 230, 9, "#e8eefc");
@@ -168,6 +169,7 @@ const PVPdf = (() => {
       y += 24;
     };
 
+    if (y > PAGE_H - 140) { doc.newPage(); y = 60; }
     doc.text(M, y, "All transactions", { size: 13, bold: true, color: NAVY });
     y += 26;
     tableHead();
